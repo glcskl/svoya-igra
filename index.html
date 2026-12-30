@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Своя игра</title>
+  <meta name="description" content="Своя игра — телевизионная викторина в браузере">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar glass">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <h1 id="show-title">СВОЯ ИГРА</h1>
+        <p id="show-subtitle">Интеллектуальное шоу</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="round-tabs" id="round-tabs" hidden></div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btn-sound" title="Звук"><i data-lucide="volume-2"></i></button>
+        <button class="icon-btn" id="btn-fullscreen" title="Во весь экран"><i data-lucide="maximize"></i></button>
+        <button class="icon-btn" id="btn-settings" title="Меню ведущего"><i data-lucide="settings"></i></button>
+        <button class="icon-btn danger" id="btn-reset" title="Начать заново"><i data-lucide="rotate-ccw"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="board-wrap glass">
+      <div class="board" id="board"></div>
+    </section>
+  </main>
+
+  <footer class="scorebar" id="scorebar"></footer>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal-card" id="modal-card" role="dialog" aria-modal="true" aria-labelledby="q-text">
+      <div class="modal-head">
+        <div class="modal-tag">
+          <span id="modal-topic">Тема</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span id="modal-value">100</span>
+        </div>
+        <div class="special-badge" id="modal-special" hidden></div>
+        <div class="timer" id="timer" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <circle class="timer-track" cx="32" cy="32" r="26"></circle>
+            <circle class="timer-progress" id="timer-progress" cx="32" cy="32" r="26"></circle>
+          </svg>
+          <span class="timer-num" id="timer-num">30</span>
+        </div>
+        <button class="icon-btn" id="btn-close" title="Закрыть вопрос"><i data-lucide="x"></i></button>
+      </div>
+
+      <div class="modal-body">
+        <p class="q-label">Вопрос</p>
+        <p class="question" id="q-text"></p>
+        <p class="special-hint" id="special-hint" hidden></p>
+        <div class="answer-panel" id="answer-panel" hidden>
+          <p class="a-label">Правильный ответ</p>
+          <p class="answer" id="a-text"></p>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <div class="reveal-wrap" id="reveal-wrap">
+          <button class="btn primary" id="btn-reveal"><i data-lucide="eye"></i> Показать ответ</button>
+        </div>
+        <div class="award-row" id="award-row" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="settings-panel glass" id="settings-panel" hidden>
+    <div class="panel-head">
+      <h2>Меню ведущего</h2>
+      <button class="icon-btn" id="settings-close" title="Закрыть"><i data-lucide="x"></i></button>
+    </div>
+    <div class="panel-section">
+      <p class="panel-label">Команды</p>
+      <div class="panel-row">
+        <button class="btn ghost" id="btn-add-team"><i data-lucide="user-plus"></i> Добавить</button>
+        <button class="btn ghost" id="btn-remove-team"><i data-lucide="user-minus"></i> Убрать</button>
+      </div>
+      <p class="panel-hint">От 2 до 4 команд. Название меняется кликом прямо на панели счёта.</p>
+    </div>
+    <div class="panel-section">
+      <p class="panel-label">Счёт</p>
+      <button class="btn ghost" id="btn-reset-scores"><i data-lucide="eraser"></i> Обнулить счёт</button>
+    </div>
+    <div class="panel-section panel-grow">
+      <p class="panel-label">Отвеченные клетки</p>
+      <div class="used-list" id="used-list"></div>
+      <button class="btn ghost" id="btn-restore-all"><i data-lucide="undo-2"></i> Вернуть все клетки</button>
+      <p class="panel-hint">Правый клик по погасшей клетке на табло тоже возвращает её в игру.</p>
+    </div>
+  </aside>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/confetti.browser.min.js"></script>
+  <script src="vendor/lucide.min.js"></script>
+  <script src="questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
